@@ -13,10 +13,3 @@
 **/.expo/
 **/dist/
 .DS_Store
-
-# Locally uploaded test images & report JSONs
-WaterQualityProject/backend/uploads/*.jpg
-WaterQualityProject/backend/uploads/*.jpeg
-WaterQualityProject/backend/uploads/*.png
-WaterQualityProject/backend/uploads/*.webp
-WaterQualityProject/backend/uploads/*.json

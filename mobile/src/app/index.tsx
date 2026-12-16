@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BottomTabInset, MaxContentWidth } from '@/constants/theme';
+import { useAuth } from '@/context/AuthContext';
 import {
   analyzeWaterImage,
   fetchBackendStatus,
@@ -38,6 +39,7 @@ function getSeverityColors(level: string) {
 }
 
 export default function AnalyzeScreen() {
+  const { user, signOut } = useAuth();
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const [selectedImage, setSelectedImage] = useState<{
     uri: string;
@@ -61,7 +63,7 @@ export default function AnalyzeScreen() {
     try {
       const status = await fetchBackendStatus();
       setBackendOnline(true);
-      appendLog(`Backend OK (${baseUrl}/) -> gemini_key=${String(status.gemini_key_configured)}`);
+      appendLog(`Backend OK (${baseUrl}/) -> groq_key=${String(status.groq_key_configured)}`);
     } catch (err) {
       setBackendOnline(false);
       const msg = err instanceof Error ? err.message : String(err);
@@ -188,6 +190,7 @@ export default function AnalyzeScreen() {
         mimeType: selectedImage.mimeType,
         latitude,
         longitude,
+        user,
       });
 
       appendLog(`Analysis OK: report_id=${report.report_id}, score=${report.cleanliness_score}`);
@@ -310,12 +313,21 @@ export default function AnalyzeScreen() {
               </Text>
             </Pressable>
           </View>
-          <Text style={styles.brandSubtitle}>Water Quality Reporting</Text>
+          <Text style={styles.brandSubtitle}>
+            Signed in as {user?.name ?? 'User'} ({user?.phone ?? ''})
+          </Text>
           <Text style={styles.description}>
             Capture or upload a photo of a lake, river, pond, or stream. Images are automatically
-            converted to JPEG and analyzed with Gemini AI.
+            converted to JPEG and analyzed with Groq AI.
           </Text>
-          <Text style={styles.apiUrlText}>API: {getApiBaseUrl()}</Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
+            <Text style={styles.apiUrlText}>API: {getApiBaseUrl()}</Text>
+            <Pressable
+              onPress={() => void signOut()}
+              style={{ backgroundColor: '#FEE2E2', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 }}>
+              <Text style={{ color: '#991B1B', fontSize: 12, fontWeight: '700' }}>Log Out</Text>
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.card}>
