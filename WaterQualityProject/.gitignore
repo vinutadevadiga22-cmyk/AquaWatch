@@ -1,0 +1,13 @@
+# Python virtual environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables (contains secret API keys)
+.env
+backend/.env
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
